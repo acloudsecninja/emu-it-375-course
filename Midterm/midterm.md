@@ -34,12 +34,12 @@ You will build a single **midterm** GitHub repository — `it375-midterm-<your-u
 
 - Individual work only. AI-generated work is **prohibited** per syllabus.
 - All artifacts must be committed and pushed to a **single midterm repo** on your GitHub account: `it375-midterm-<your-username>`.
-- Analysis must use **provided captures or your own network only** — no live capture/injection/cracking against any network (see syllabus Wireless Lab Ethics).
+- Analysis must use **sample captures (https://wiki.wireshark.org/SampleCaptures) or your own network only** — no live capture/injection/cracking against any network (see syllabus Wireless Lab Ethics).
 - Submit the repo URL + `.wmv` walkthrough to Canvas by the due date shown in Canvas.
 
 > **CRITICAL SECURITY WARNING:** The midterm repository will be **public**. Never commit personal information, API keys, passwords, credentials, full MAC addresses tied to your real household, or any sensitive data. Partially mask your own BSSID/MACs (e.g., `AA:BB:CC:*:*:*`) and your home SSID if you prefer (e.g., `HomeNet-<redacted>`). GitHub's Secret scanning will help, but you must remain vigilant.
 
-**Git Operations:** You may use either GitHub Desktop (preferred) or command line for all git operations. See [Git Workflow Guide](../git-workflow-guide.md).
+**Git Operations:** Use GitHub Desktop for all git operations — no command line required. See [Git Workflow Guide](../git-workflow-guide.md).
 
 **Repository Setup:** Create a public GitHub repo named `it375-midterm-<your-username>` and enable **Dependabot alerts**, **Dependency graph**, and **Secret scanning + push protection** under *Settings → Code security and analysis*.
 
@@ -63,7 +63,7 @@ Answer in `midterm/section1/rf-plan.md` for a fictional **3-AP office deployment
 
 ## Section 2 — 802.11 Frame Analysis (30 pts)
 
-Reference: Week 4 Frames & Wireless Packet Analysis. Use the provided captures (`Midterm/captures/` or Wireshark sample captures — note which).
+Reference: Week 4 Frames & Wireless Packet Analysis. Use the Wireshark sample captures at https://wiki.wireshark.org/SampleCaptures — note which files you used.
 
 Required in `midterm/section2/frame-analysis.md`:
 
@@ -79,11 +79,11 @@ Required in `midterm/section2/frame-analysis.md`:
 
 ## Section 3 — WPA2/WPA3 Security Analysis (30 pts)
 
-Reference: Week 6 Wireless Security Fundamentals. Analysis-only — provided captures.
+Reference: Week 6 Wireless Security Fundamentals. Analysis-only — Wireshark sample captures.
 
 Required in `midterm/section3/security-analysis.md`:
 
-1. Dissect a provided 4-way handshake: label Messages 1–4, direction, and the material each carries (ANonce/SNonce/MIC/GTK).
+1. Dissect a sample-capture 4-way handshake: label Messages 1–4, direction, and the material each carries (ANonce/SNonce/MIC/GTK).
 2. Explain the PTK derivation inputs and why a captured handshake enables an **offline** guessing attack (concept only — no tooling).
 3. Contrast WPA2-PSK vs. WPA3-SAE in this capture/context: what does SAE fix about offline guessing and forward secrecy?
 4. Identify the cipher suite and auth suite advertised in the beacon (CCMP/GCMP, PSK/SAE) and whether PMF is required/capable/disabled — explain the deauth risk if PMF is off.
@@ -95,11 +95,11 @@ Required in `midterm/section3/security-analysis.md`:
 
 ## Section 4 — Rogue AP / Posture Audit Report (25 pts)
 
-Reference: Weeks 6–7. Use your own environment scan + provided beacon data.
+Reference: Weeks 6–7. Use your own environment scan + sample capture beacon data.
 
 Write `midterm/section4/rogue-report.md` as a **consultant-style audit report** (1–2 pages):
 
-1. **Methodology:** tools used, where/when you scanned, scope (your own network + provided captures only).
+1. **Methodology:** tools used, where/when you scanned, scope (your own network + sample captures only).
 2. **Inventory table:** SSID (redact yours), masked BSSID, band, channel, security, OUI vendor.
 3. **Findings:** minimum 4 findings ranked High/Med/Low — e.g., legacy security advertised, WPS enabled, congested channel, no PMF, rogue-suspect SSID pattern. Each finding: evidence + risk + remediation.
 4. **Rogue-detection procedure:** the fingerprint fields you'd baseline (BSSID, channel, RSN caps, signal profile) and how a WIPS automates it.
@@ -201,4 +201,4 @@ Grading is done against the **pushed contents of your repo** at the due-date tim
 
 ---
 
-> **Reminder:** All work must be your own. AI-generated work is prohibited per syllabus. Analysis of provided captures or your own network only.
+> **Reminder:** All work must be your own. AI-generated work is prohibited per syllabus. Analysis of sample captures or your own network only.

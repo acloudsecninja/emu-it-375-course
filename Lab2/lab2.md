@@ -16,20 +16,20 @@
 In this lab you will move from theory to packets. You will:
 
 1. Map the RF/channel landscape around you using a WLAN scanner.
-2. Dissect real 802.11 frames in Wireshark using instructor-provided capture files (no monitor-mode adapter required).
+2. Dissect real 802.11 frames in Wireshark using sample capture files (no monitor-mode adapter required).
 3. Document the association/authentication exchange between a client and an AP.
 4. Produce a short written analysis committed to your student upload repo.
 
-**Instructor-provided capture files** are located in this repo under `Lab2/captures/` (also linked in Canvas). If a capture file is missing, download the sample `802.11` captures from https://wiki.wireshark.org/SampleCaptures (the "Wireless" section) and note which files you used.
+**Capture files:** Download the sample `802.11` captures from https://wiki.wireshark.org/SampleCaptures (the "Wireless" section) and note which files you used.
 
-> **Legal note:** All analysis in this lab uses provided captures or your own network. Do not capture traffic on networks you do not own. See the syllabus Wireless Lab Ethics section.
+> **Legal note:** All analysis in this lab uses sample captures or your own network. Do not capture traffic on networks you do not own. See the syllabus Wireless Lab Ethics section.
 
 ---
 
 ## Prerequisites
 
 - [ ] Lab 1 completed — Wireshark and a WLAN scanner installed and verified
-- [ ] GitHub Desktop or Git CLI configured; both course repos cloned
+- [ ] GitHub Desktop configured; both course repos cloned
 - [ ] Screen recording software ready (`.wmv` export)
 
 ---
@@ -65,7 +65,7 @@ Answer the following in `Lab2/rf-worksheet.md`:
 
 ## Part 3 — Wireshark: 802.11 Frame Dissection (25 pts)
 
-Open the instructor-provided capture (`Lab2/captures/`) or a Wireshark sample 802.11 capture.
+Open a Wireshark sample 802.11 capture.
 
 ### 3A — Frame types
 
@@ -125,7 +125,7 @@ netsh wlan show interfaces
 ```
 
 ```bash
-# WSL/Linux (if adapter visible):
+# Linux (if adapter visible):
 iw dev
 nmcli -f IN-USE,SSID,BSSID,CHAN,RATE,SIGNAL,SECURITY dev wifi
 ```
@@ -196,4 +196,4 @@ Record a single `.wmv` video (target 5–10 minutes) demonstrating:
 
 ---
 
-> **Reminder:** All work must be your own. AI-generated work is prohibited per syllabus. Only analyze provided captures or your own network.
+> **Reminder:** All work must be your own. AI-generated work is prohibited per syllabus. Only analyze sample captures or your own network.

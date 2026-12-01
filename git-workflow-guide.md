@@ -1,594 +1,229 @@
-# Git Workflow Guide: GitHub Desktop (Preferred) + Command Line (Alternative)
+# Git Workflow Guide: GitHub Desktop
 
 **Course:** IT 375 — Wireless Network Administration  
-**Purpose:** Unified guide for Git operations using both GitHub Desktop (recommended) and command line (alternative)
+**Purpose:** Complete guide for all Git operations using GitHub Desktop — no command line required.
 
 ## Philosophy
 
-This course supports two methods for Git operations:
+This course standardizes on **GitHub Desktop** for every Git operation:
 
-- **GitHub Desktop (Preferred):** Graphical interface, easier for most students, visual pull request management, built-in conflict resolution
-- **Command Line (Alternative):** Traditional terminal-based Git operations, full control via commands, useful for advanced users or when GUI unavailable
+- Graphical interface — no terminal commands needed
+- Easier pull request management
+- Built-in conflict resolution
+- Works identically on Windows and macOS
 
-Both methods are fully supported and produce identical results. Choose whichever works best for you — you can switch between methods anytime since both work with the same repositories.
-
-> **CRITICAL SECURITY WARNING:** Never commit personal information, API keys, passwords, credentials, or any sensitive data to any GitHub repository. All work in public repositories is visible to anyone on the internet. Always review your changes before committing. Use environment variables, GitHub Secrets, or secure configuration management for sensitive data. GitHub's Secret scanning and push protection features will help block accidental commits of secrets, but you must remain vigilant.
+> **CRITICAL SECURITY WARNING:** Never commit personal information, API keys, passwords, credentials, or any sensitive data to any GitHub repository. All work in public repositories is visible to anyone on the internet. Always review your changes before committing. GitHub's Secret scanning and push protection features help block accidental commits of secrets, but you must remain vigilant.
 
 ---
 
 ## Quick Reference: Common Operations
 
-| Operation | GitHub Desktop | Command Line |
-|-----------|----------------|--------------|
-| Clone repository | File → Clone Repository → Enter URL | `git clone <url>` |
-| Create branch | Branch → New Branch → Enter name | `git checkout -b <branch-name>` |
-| Stage changes | Check files in "Changes" list | `git add <files>` |
-| Commit changes | Enter message → Click "Commit" | `git commit -m "message"` |
-| Push changes | Push origin button | `git push origin <branch>` |
-| Pull changes | Fetch origin → Pull origin | `git pull origin <branch>` |
-| Create Pull Request | Branch → Create Pull Request | Via GitHub web interface |
+| Operation | GitHub Desktop |
+|-----------|----------------|
+| Clone repository | File → Clone Repository → Enter URL |
+| Create branch | Current Branch dropdown → New Branch |
+| Stage changes | Check files in "Changes" list |
+| Commit changes | Enter message → Click "Commit" |
+| Push changes | Push origin button |
+| Pull changes | Fetch origin → Pull origin |
+| Create Pull Request | Branch → Create Pull Request |
 
 ---
 
 ## Part 1 — Installation & Setup
 
-### GitHub Desktop Installation (Preferred)
-
 1. Download GitHub Desktop from https://desktop.github.com/
 2. Run the installer (Windows: `.exe`, macOS: `.dmg`)
 3. Launch GitHub Desktop and sign in with your GitHub account
-4. Configure your Git identity (Tools → Options → Git → Name and Email)
-5. Choose your default shell (Git Bash, PowerShell, or WSL for Windows)
+4. Configure your Git identity: **File → Options → Git** → Name and Email
+5. Choose your default shell/editor under **File → Options → Integrations** (optional)
 
-### Command Line Installation (Alternative)
-
-#### Windows
-```bash
-# Download from https://git-scm.com/download/win
-# Run installer with recommended settings:
-# - Git from the command line and also from 3rd-party software
-# - Use the OpenSSL library
-# - Checkout Windows-style, commit Unix-style
-# - Default branch name: main
-```
-
-#### WSL Ubuntu
-```bash
-sudo apt update && sudo apt install git -y
-git --version
-```
-
-#### macOS
-```bash
-xcode-select --install
-git --version
-```
-
-### Verification (Both Methods)
-
-**GitHub Desktop:** Help → About GitHub Desktop (shows version)  
-**Command Line:** `git --version` in any terminal
+**Verify:** Help → About GitHub Desktop shows the version number.
 
 ---
 
 ## Part 2 — Git Identity Configuration
 
-### GitHub Desktop
 1. Open GitHub Desktop
-2. Go to **Menu → Preferences (or Options on Windows)**
+2. Go to **File → Options** (Windows) or **GitHub Desktop → Preferences** (macOS)
 3. Click **Git** in the sidebar
 4. Set:
    - **Name:** Your Full Name
    - **Email:** yourname@emich.edu
 5. Click **Save**
 
-### Command Line
-```bash
-git config --global user.name "Your Full Name"
-git config --global user.email "yourname@emich.edu"
-git config --global core.editor "nano"
-git config --global init.defaultBranch main
-```
-
-Verify:
-```bash
-git config --list
-```
+This identity is applied to every commit you make through GitHub Desktop.
 
 ---
 
 ## Part 3 — Cloning Course Repositories
 
-### GitHub Desktop
-
-#### Clone Public Reference Repo
-1. Open GitHub Desktop
-2. Click **File → Clone Repository**
-3. Click **URL** tab
-4. Enter: `https://github.com/acloudsecninja/emu-it-375-course.git`
-5. Choose local path (e.g., `C:\Users\you\github-repos\`)
-6. Click **Clone**
-
-#### Clone Private Student Upload Repo
+### Clone Public Reference Repo
 1. Click **File → Clone Repository**
-2. Click **URL** tab
-3. Enter: `https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git`
-4. Choose local path
+2. Click the **URL** tab
+3. Enter: `https://github.com/acloudsecninja/emu-it-375-course.git`
+4. Choose a local path (e.g., `C:\Users\you\github-repos\`)
 5. Click **Clone**
 
-### Command Line
+### Clone Private Student Upload Repo
+1. Click **File → Clone Repository**
+2. Click the **URL** tab
+3. Enter: `https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git`
+4. Choose a local path
+5. Click **Clone**
 
-#### Clone Public Reference Repo
-```bash
-git clone https://github.com/acloudsecninja/emu-it-375-course.git
-cd emu-it-375-course
-ls -la
-```
-
-#### Clone Private Student Upload Repo
-```bash
-cd ~
-git clone https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git
-cd emu-it-375-winter-2026
-git remote -v
-```
-
-Verify remote:
-```bash
-git remote -v
-```
-
-Expected output:
-```
-origin  https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git (fetch)
-origin  https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git (push)
-```
+**Verify remote:** Repository → Repository Settings → Remote — shows the fetch/push URLs.
 
 ---
 
 ## Part 4 — Branching Workflow
 
-### GitHub Desktop
-
-#### Create New Branch
+### Create a New Branch
 1. Select the repository in GitHub Desktop
-2. Click **Current Branch** dropdown (top-left)
+2. Click the **Current Branch** dropdown (top-left)
 3. Click **New Branch**
-4. Enter branch name (e.g., `lab1-your-username`)
-5. Click **Create Branch**
-6. GitHub Desktop automatically switches to the new branch
+4. Enter the branch name (e.g., `lab1-your-username`)
+5. Click **Create Branch** — GitHub Desktop switches to it automatically
 
-#### Switch Between Branches
-1. Click **Current Branch** dropdown
-2. Select the branch you want to switch to
-3. GitHub Desktop updates your working directory
+### Switch Between Branches
+1. Click the **Current Branch** dropdown
+2. Select the branch you want — GitHub Desktop updates your working directory
 
-#### View Branch History
-1. Click **History** tab (left sidebar)
-2. See commits for current branch
-3. Click commits to see changes
-
-### Command Line
-
-#### Create New Branch
-```bash
-git checkout -b lab1-your-username
-```
-
-#### Switch Between Branches
-```bash
-git checkout main
-git checkout lab1-your-username
-```
-
-#### View Branch History
-```bash
-git log --oneline
-git log --graph --all --decorate
-```
+### View Branch History
+- Click the **History** tab (left sidebar) to see commits on the current branch
+- Click any commit to see its changes
 
 ---
 
 ## Part 5 — Making Changes & Committing
 
-### GitHub Desktop
+### Stage Changes
+1. Edit files in your repository folder using any editor
+2. Open GitHub Desktop → **Changes** tab (left sidebar)
+3. Check the boxes next to files you want to include
+4. Review the diff in the right panel before committing
 
-#### Stage Changes
-1. Make changes to files in your repository
-2. Open GitHub Desktop
-3. Go to **Changes** tab (left sidebar)
-4. Check the boxes next to files you want to include
-5. Review changes in the diff view (right panel)
+### Commit
+1. Enter a commit message in the summary field (e.g., "Lab 1: add screenshots")
+2. (Optional) Add an extended description
+3. Click **Commit to <branch-name>**
 
-#### Commit Changes
-1. Enter a commit message in the summary field
-2. (Optional) Add extended description
-3. Click **Commit** button
-4. Changes are now committed to your local branch
-
-#### View Uncommitted Changes
-- Changes tab shows all modified files
-- Click each file to see detailed diff
-- Discard changes if needed (right-click → Discard changes)
-
-### Command Line
-
-#### Stage Changes
-```bash
-# Stage specific files
-git add Lab1/SECURITY.md
-
-# Stage all changes
-git add .
-
-# Check status
-git status
-```
-
-#### Commit Changes
-```bash
-git commit -m "Lab 1: add SECURITY.md and initial submission"
-```
-
-#### View Uncommitted Changes
-```bash
-git status
-git diff
-git diff Lab1/SECURITY.md
-```
+### Discard Changes
+- Right-click a file in the Changes tab → **Discard Changes**
 
 ---
 
 ## Part 6 — Pushing Changes
 
-### GitHub Desktop
-
-#### Push to Remote
 1. Make sure you're on the correct branch (check Current Branch dropdown)
-2. Click **Push origin** button (top-right)
-3. Wait for push to complete
-4. View confirmation in push log
+2. Click **Push origin** (top-right)
+3. Wait for the push to complete
 
-#### Push after Commit
-- After committing, GitHub Desktop shows a "Push origin" banner
-- Click the banner to push immediately
-- Or push later using the Push origin button
-
-### Command Line
-
-#### Push to Remote
-```bash
-git push origin lab1-your-username
-```
-*(Note: With HTTPS authentication, GitHub will prompt for your credentials when pushing)*
-
-#### Push Current Branch
-```bash
-git push
-```
-*(Note: With HTTPS authentication, GitHub will prompt for your credentials when pushing)*
-
-#### Force Push (Use with Caution)
-```bash
-git push --force origin lab1-your-username
-```
+After committing, GitHub Desktop shows a **Push origin** banner — click it to push immediately, or push later.
 
 ---
 
 ## Part 7 — Pulling Changes & Syncing
 
-### GitHub Desktop
+1. Click **Fetch origin** (top-right)
+2. If updates exist, click **Pull origin**
+3. Resolve conflicts if any appear (see Conflict Resolution)
 
-#### Pull Latest Changes
-1. Click **Fetch origin** button (top-right)
-2. Click **Pull origin** button
-3. GitHub Desktop merges remote changes into your local branch
-4. Resolve conflicts if any (see Conflict Resolution section)
-
-#### Sync with Remote
-- Click **Sync** button (combination of fetch + pull + push)
-- Useful when working on multiple computers
-
-### Command Line
-
-#### Pull Latest Changes
-```bash
-git pull origin main
-```
-*(Note: With HTTPS authentication, GitHub will prompt for your credentials when pulling)*
-
-#### Fetch Without Merging
-```bash
-git fetch origin
-```
-
-#### Rebase Instead of Merge
-```bash
-git pull --rebase origin main
-```
-*(Note: With HTTPS authentication, GitHub will prompt for your credentials when pulling)*
+Use this before starting new work so you're always branching from the latest `main`.
 
 ---
 
 ## Part 8 — Creating Pull Requests
 
-### GitHub Desktop
-
-#### Create Pull Request
 1. Make sure your branch is pushed to remote
 2. Click **Branch → Create Pull Request**
 3. GitHub Desktop opens your browser to the PR creation page
 4. Fill in:
-   - Title: descriptive PR title
-   - Description: explain your changes
-   - Reviewers: add if required
+   - Title: descriptive PR title (e.g., "Lab 2: frame analysis submission")
+   - Description: what the submission contains
 5. Click **Create Pull Request**
 
-#### View Existing PRs
-- Click **Branch** menu
-- See list of your open PRs
-- Click to view in browser
-
-### Command Line
-
-#### Create Pull Request
-```bash
-# Method 1: Use GitHub CLI (gh)
-gh pr create --title "Lab 1: Add SECURITY.md" --body "Adding SECURITY.md for Lab 1 submission"
-
-# Method 2: Manual via browser
-# 1. Push your branch: git push origin lab1-your-username
-# 2. Go to GitHub.com in browser
-# 3. Navigate to your repository
-# 4. Click "Compare & pull request" button
-# 5. Fill in PR details and create
-```
+View existing PRs via the **Branch** menu or on GitHub.com.
 
 ---
 
 ## Part 9 — Conflict Resolution
 
-### GitHub Desktop
-
-#### Resolve Conflicts
 1. When pulling, GitHub Desktop alerts you to conflicts
-2. Go to **Changes** tab
-3. Conflicted files show with warning icon
-4. Click conflicted file to see conflict markers
-5. Choose:
-   - **Keep Your Changes** (accept your version)
-   - **Keep Incoming Changes** (accept remote version)
-   - **Manual Edit** (edit the file directly)
-6. After resolving all conflicts, click **Mark as Resolved**
-7. Commit the resolution
-8. Push the resolved changes
-
-### Command Line
-
-#### Resolve Conflicts
-```bash
-# 1. Pull to detect conflicts
-git pull origin main
-# (Note: With HTTPS authentication, GitHub will prompt for your credentials when pulling)
-
-# 2. See conflicted files
-git status
-
-# 3. Edit conflicted files manually
-# Look for <<<<<<<, =======, >>>>>>> markers
-
-# 4. After editing, stage resolved files
-git add <resolved-files>
-
-# 5. Complete the merge/rebase
-git commit  # for merge
-# or
-git rebase --continue  # for rebase
-
-# 6. Push resolved changes
-git push origin lab1-your-username
-# (Note: With HTTPS authentication, GitHub will prompt for your credentials when pushing)
-```
+2. Conflicted files show a warning icon in the Changes tab
+3. Click a conflicted file to see the conflict markers
+4. Choose **Use Your Changes**, **Use Their Changes**, or edit the file manually in your editor
+5. After resolving all conflicts, click **Mark as Resolved** → **Continue Merge**
+6. Push the resolved changes
 
 ---
 
 ## Part 10 — Checking Repository Status
 
-### GitHub Desktop
-
-#### Repository Overview
-- **Repository** menu shows current repo info
-- **Changes** tab shows uncommitted changes
-- **History** tab shows commit history
-- **Repository** → **Repository Settings** shows remotes and branches
-
-#### View Remote Info
-- Repository → Repository Settings → Remote
-- Shows fetch/push URLs
-
-### Command Line
-
-#### Repository Status
-```bash
-git status
-git remote -v
-git branch -a
-git log --oneline --graph --all
-```
+- **Repository** menu — current repo info
+- **Changes** tab — uncommitted changes
+- **History** tab — commit history
+- **Repository → Repository Settings** — remotes, ignored files
 
 ---
 
-## Part 11 — Advanced Operations
+## Part 11 — Ignoring Files
 
-### GitHub Desktop
-
-#### Ignore Files
 1. Go to **Repository → Repository Settings**
 2. Click **Ignored Files**
-3. Add patterns (e.g., `*.log`, `node_modules/`)
+3. Add patterns (e.g., `*.log`, `Thumbs.db`, Packet Tracer autosaves)
 
-#### Stash Changes
-1. Go to **Changes** tab
-2. Click **Stash All Changes**
-3. Changes are saved temporarily
-4. Restore later: Branch → Stashed Changes → Apply
-
-#### Tags
-- Repository → Create Tag
-- Enter tag name and message
-- Push tag: Push origin → Include tags
-
-### Command Line
-
-#### Ignore Files
-```bash
-# Edit .gitignore
-echo "*.log" >> .gitignore
-echo "node_modules/" >> .gitignore
-git add .gitignore
-git commit -m "Add gitignore"
-```
-
-#### Stash Changes
-```bash
-git stash
-git stash list
-git stash pop
-```
-
-#### Tags
-```bash
-git tag v1.0.0
-git tag -a v1.0.0 -m "Version 1.0.0"
-git push origin v1.0.0
-```
+Or right-click a file in the Changes tab → **Ignore** / **Ignore all .ext files**.
 
 ---
 
 ## Part 12 — Troubleshooting
 
-### Common Issues & Solutions
-
-#### GitHub Desktop Issues
-
-**Issue: Can't connect to GitHub**
+**Can't connect to GitHub**
 - Check internet connection
-- Verify GitHub credentials (File → Options → Accounts)
-- Try removing and re-adding account
+- Verify credentials: File → Options → Accounts → sign out and back in
 
-**Issue: Push fails**
-- Check if you're on correct branch
-- Verify remote URL (Repository → Repository Settings)
-- Pull first, then push
+**Push fails**
+- Check you're on the correct branch
+- Verify remote URL: Repository → Repository Settings → Remote
+- Fetch/Pull first, then push
 
-**Issue: Changes not showing**
-- Refresh repository (F5)
-- Check if you're on correct branch
-- Verify file location
+**Changes not showing**
+- Confirm you're on the correct branch
+- Verify you saved the file in the cloned repository folder
 
-#### Command Line Issues
-
-**Issue: Merge conflicts**
-```bash
-# Abort merge and start over
-git merge --abort
-# Or resolve conflicts manually
-```
-
-**Issue: Wrong remote URL**
-```bash
-# Change remote URL
-git remote set-url origin https://github.com/username/repo.git
-```
+**Signed in to the wrong account**
+- File → Options → Accounts → sign out, sign in with your EMU-linked account
 
 ---
 
-## Part 13 — Best Practices
+## Part 13 — Best Practices (Course Workflow)
 
-### Course-Specific Workflow
-
-1. **Always work on branches** — Never commit directly to `main`
-2. **Branch naming convention:** `lab1-username`, `lab2-username`, etc.
-3. **Commit messages:** Be descriptive (e.g., "Lab 1: add SECURITY.md")
-4. **Pull before pushing** — Avoid unnecessary conflicts
-5. **Use PRs for submissions** — Required for grading workflow
-6. **Keep commits atomic** — One logical change per commit
-7. **Never commit sensitive data** — API keys, passwords, etc.
-
-### GitHub Desktop Tips
-
-- Use keyboard shortcuts (Ctrl/Cmd + P for quick commands)
-- Pin frequently used repositories
-- Use the "Compare branches" feature to see differences
-- Enable notifications for PR comments
-
-### Command Line Tips
-
-- Use `git alias` for common commands
-- Learn `git reflog` to recover lost commits
-- Use `git stash` for temporary work preservation
-- Configure `.gitignore` early to avoid committing junk
+1. **Always work on branches** — never commit directly to `main`
+2. **Branch naming:** `lab1-username`, `lab2-username`, etc.
+3. **Commit messages:** be descriptive (e.g., "Lab 2: add frame analysis and screenshots")
+4. **Fetch/pull before pushing** — avoid unnecessary conflicts
+5. **Use PRs for submissions** — required for the grading workflow
+6. **Keep commits atomic** — one logical change per commit
+7. **Never commit sensitive data** — API keys, passwords, personal info
 
 ---
 
-## Part 14 — Course-Specific Examples
+## Part 14 — Lab 1 Workflow Example
 
-### Lab 1 Workflow Example
-
-#### GitHub Desktop
-1. Clone both repos (see Part 4)
-2. Create branch: `lab1-your-username`
-3. Add `Lab1/SECURITY.md` file
-4. In GitHub Desktop: Check file → Commit → Push
-5. Create PR via Branch → Create Pull Request
-
-#### Command Line
-```bash
-cd ~/emu-it-375-winter-2026
-git checkout -b lab1-your-username
-mkdir -p Lab1
-# Create SECURITY.md
-git add Lab1/SECURITY.md
-git commit -m "Lab 1: add SECURITY.md"
-git push origin lab1-your-username
-# Create PR via browser
-```
+1. Clone both repos (Part 3)
+2. Create branch: `lab1-your-username` (Part 4)
+3. Add your `Lab1/README.md` and `Lab1/screenshots/` files
+4. Changes tab → check files → commit message `"Lab 1: toolkit setup and initial submission"` → **Commit** → **Push origin**
+5. **Branch → Create Pull Request** to submit
 
 ---
 
 ## Resources
 
-### Official Documentation
 - **GitHub Desktop:** https://docs.github.com/en/desktop
-- **Git Command Line:** https://git-scm.com/doc
 - **GitHub Flow:** https://docs.github.com/en/get-started/quickstart/github-flow
-
-### Course Resources
 - **Course reference repo:** https://github.com/acloudsecninja/emu-it-375-course
 - **Student upload repo:** https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026
-- **Git cheat sheet:** https://education.github.com/git-cheat-sheet-education.pdf
 
-### Troubleshooting
-- Course Slack channel
-- Email Professor Weber
-- GitHub Community Forums: https://github.community
-
----
-
-## Quick Decision Guide
-
-**Use GitHub Desktop if:**
-- You're new to Git
-- You prefer visual interfaces
-- You want easier conflict resolution
-- You like seeing branch relationships visually
-- You're working on multiple platforms
-
-**Use Command Line if:**
-- You're comfortable with terminals
-- You need to script Git operations
-- You're working on remote servers
-- You want full control over Git commands
-- You're debugging complex Git issues
-
-**Remember:** Both methods work together seamlessly. You can use GitHub Desktop for daily operations and command line for specific tasks as needed.
+**Stuck?** Post in the course Slack channel or email Professor Weber.

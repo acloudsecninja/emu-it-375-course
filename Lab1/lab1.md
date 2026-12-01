@@ -17,7 +17,7 @@ Your GitHub environment and wireless toolkit are the foundation for every lab, m
 
 1. A properly configured GitHub.com account (with 2FA).
 2. Access to both the **course reference repo** (public) and the **student upload org repo** (private, invite-only).
-3. A local Git installation that is verified across Git Bash, PowerShell, and Command Prompt.
+3. **GitHub Desktop** installed, signed in, and verified.
 4. The wireless toolchain installed: **Wireshark**, **Cisco Packet Tracer**, and one **WLAN scanner**.
 5. A working push/pull cycle so your commits are correctly attributed and end up in the right repo.
 
@@ -34,7 +34,7 @@ Your GitHub environment and wireless toolkit are the foundation for every lab, m
 
 Before starting this lab, ensure you have:
 
-- [ ] A working computer running Windows 10/11 (WSL Ubuntu enabled — see the Week 1 Technology Requirements slides)
+- [ ] A working computer running Windows 10/11 (see the Week 1 Technology Requirements slides)
 - [ ] Minimum 8 GB RAM and 30 GB free disk space (16 GB RAM recommended)
 - [ ] Screen recording software installed (e.g., https://www.freescreenrecording.com) with `.wmv` export
 - [ ] Your EMU email address accessible
@@ -46,65 +46,26 @@ Before starting this lab, ensure you have:
 
 ---
 
-## Git Operations: Two Methods Available
+## Git Operations: GitHub Desktop
 
-**Method 1: GitHub Desktop (Recommended for most students)**
+This course uses **GitHub Desktop** for all Git work — no command line required.
+
 - Visual interface for all Git operations
 - Easier pull request management
 - Built-in conflict resolution
 - See [Git Workflow Guide](../git-workflow-guide.md) for detailed steps
 
-**Method 2: Command Line (Alternative)**
-- Traditional terminal-based Git operations
-- Full control via commands
-- Command examples provided throughout this lab
-
-You can switch between methods anytime — both work with the same repositories.
-
 ---
 
-## Part 1 — Install & Verify Git
+## Part 1 — Install & Verify GitHub Desktop
 
-### 1A — Install Git for Windows
-
-#### GitHub Desktop (Preferred)
 1. Download GitHub Desktop from https://desktop.github.com/
 2. Run the installer and follow the prompts
 3. Launch GitHub Desktop and sign in with your GitHub account
-4. Configure your Git identity in **Options → Git**
-5. Git for Windows is installed automatically with GitHub Desktop
+4. Configure your Git identity in **File → Options → Git**
+5. Verify the install: open **Help → About GitHub Desktop** and confirm the version number displays
 
-#### Command Line (Alternative)
-1. Navigate to https://git-scm.com/download/win — the 64-bit installer downloads automatically.
-2. Run the installer. Recommended settings:
-   - **Adjusting PATH:** *Git from the command line and also from 3rd-party software*
-   - **HTTPS transport:** *Use the OpenSSL library*
-   - **Line endings:** *Checkout Windows-style, commit Unix-style*
-   - **Default branch name:** *Override the default* → `main`
-   - Leave the remaining defaults (file system caching + Git Credential Manager enabled)
-
-### 1B — Validate Git in Three Windows Shells
-
-Open each of the following and run `git --version`:
-
-```bash
-# Git Bash
-git --version
-```
-
-```powershell
-# PowerShell (Win + X → Windows PowerShell)
-git --version
-```
-
-```cmd
-:: Command Prompt (Win + R → cmd)
-git --version
-```
-
-**Validation Check:** All three shells should return a version number (e.g., `git version 2.45.0.windows.1`). If PowerShell or CMD does not recognize `git`, re-run the installer and select the correct PATH option.
-
-**Screenshot 1:** All three shells side-by-side showing `git --version` output (or GitHub Desktop About screen).
+**Screenshot 1:** The GitHub Desktop **About** screen showing the version number.
 
 ---
 
@@ -124,20 +85,11 @@ git --version
 
 ## Part 3 — Configure Your Local Git Identity
 
-### GitHub Desktop
 1. Open GitHub Desktop → **File → Options → Git**
 2. Set **Name:** Your Full Name and **Email:** yourname@emich.edu
 3. Click **Save**
 
-### Command Line
-```bash
-git config --global user.name "Your Full Name"
-git config --global user.email "yourname@emich.edu"
-git config --global init.defaultBranch main
-git config --list
-```
-
-**Screenshot 4:** Full `git config --list` output (or GitHub Desktop Git settings screen) showing `user.name` and `user.email`.
+**Screenshot 4:** The GitHub Desktop **Options → Git** settings screen showing your configured name and EMU email.
 
 ---
 
@@ -150,11 +102,6 @@ Install each tool and capture evidence that it runs.
 1. Download Wireshark from https://www.wireshark.org/download.html (Windows x64 installer).
 2. Install with defaults (Npcap is installed automatically — required for capture).
 3. Launch Wireshark and confirm your interfaces appear in the capture list.
-
-```powershell
-# Optional CLI verification:
-"C:\Program Files\Wireshark\tshark.exe" --version
-```
 
 **Screenshot 5:** Wireshark main window showing available capture interfaces.
 
@@ -174,7 +121,7 @@ Install **one** of the following free tools:
 - **NetSpot** (free tier — https://www.netspotapp.com)
 - **inSSIDer** (if available to you)
 - **Acrylic Wi-Fi Home** (free tier)
-- On WSL/Linux: `iw list`, `nmcli dev wifi`, or `wavemon`
+- On Linux: `iw list`, `nmcli dev wifi`, or `wavemon`
 
 Run a scan of **your own** wireless environment. Record: visible SSIDs, channels used, bands (2.4/5/6 GHz), and approximate signal strengths.
 
@@ -188,39 +135,18 @@ Run a scan of **your own** wireless environment. Record: visible SSIDs, channels
 
 ### 5A — Clone the public reference repo
 
-#### GitHub Desktop
-1. **File → Clone Repository → URL tab**
+1. In GitHub Desktop: **File → Clone Repository → URL tab**
 2. Enter: `https://github.com/acloudsecninja/emu-it-375-course.git`
 3. Choose a local path and click **Clone**
 
-#### Command Line
-```bash
-git clone https://github.com/acloudsecninja/emu-it-375-course.git
-cd emu-it-375-course
-```
-
 ### 5B — Clone the private student upload repo
 
-#### GitHub Desktop
 1. **File → Clone Repository → URL tab**
 2. Enter: `https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git`
 3. Choose a local path and click **Clone**
+4. Verify the remote: **Repository → Repository Settings → Remote** should show the student upload repo URL for fetch and push.
 
-#### Command Line
-```bash
-git clone https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git
-cd emu-it-375-winter-2026
-git remote -v
-```
-
-Expected output:
-
-```
-origin  https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git (fetch)
-origin  https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git (push)
-```
-
-**Screenshot 8:** Both cloned directories listed on disk plus the remote information (`git remote -v` output or GitHub Desktop Repository Settings).
+**Screenshot 8:** Both cloned directories listed on disk plus the GitHub Desktop **Repository Settings → Remote** screen.
 
 ---
 
@@ -228,7 +154,7 @@ origin  https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026.git (pu
 
 Perform these steps on the **student upload repo**:
 
-1. Create a branch named `lab1-<your-username>` (GitHub Desktop: **Current Branch → New Branch**; CLI: `git checkout -b lab1-<your-username>`).
+1. Create a branch named `lab1-<your-username>` (GitHub Desktop: **Current Branch → New Branch**).
 2. Create a `Lab1/README.md` file answering in 3–5 sentences: *"What wireless network do you use daily, and what would you guess is its biggest weakness?"*
 3. Commit with the message `"Lab 1: toolkit setup and initial submission"` and push your branch.
 4. Open a **pull request** from your branch back to `main`.
@@ -243,7 +169,7 @@ Perform these steps on the **student upload repo**:
 
 Commit all screenshots to `Lab1/screenshots/` in the student upload repo on your branch. Name them descriptively:
 
-- `01-git-versions-three-shells.png`
+- `01-github-desktop-about.png`
 - `02-github-profile.png`
 - `03-2fa-enabled.png`
 - `04-git-config-list.png`
@@ -261,12 +187,12 @@ Commit all screenshots to `Lab1/screenshots/` in the student upload repo on your
 
 Using your screen recording software, record a single video demonstrating:
 
-1. `git --version` succeeding in Git Bash, PowerShell, and CMD.
+1. GitHub Desktop installed — the **About** screen showing the version.
 2. Your GitHub profile with 2FA enabled.
-3. `git config --list` showing your correct name and EMU email.
+3. The GitHub Desktop **Options → Git** settings showing your correct name and EMU email.
 4. Wireshark, Packet Tracer, and your WLAN scanner each launching and running.
 5. Your WLAN scan results — name the bands and channels you observed.
-6. Both course repos cloned locally with `git remote -v` verified.
+6. Both course repos cloned locally, with the remote URL verified in **Repository Settings**.
 7. Your open pull request in the student upload repo with `Lab1/` visible.
 8. A short verbal walkthrough of what each step accomplished.
 
@@ -294,7 +220,7 @@ Submit the following to Canvas by the due date:
 - **Course reference repo:** https://github.com/acloudsecninja/emu-it-375-course
 - **Student upload repo:** https://github.com/acloudsecninja-emu-org/emu-it-375-winter-2026
 - **Wireshark docs:** https://www.wireshark.org/docs/
-- **Git cheat sheet:** https://education.github.com/git-cheat-sheet-education.pdf
+- **GitHub Desktop docs:** https://docs.github.com/en/desktop
 - Stuck? Post in the EMU IA Slack or email Professor Weber. Do not wait until class.
 
 ---

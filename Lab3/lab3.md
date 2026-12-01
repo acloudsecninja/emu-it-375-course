@@ -15,14 +15,14 @@
 
 Wireless security failures are usually visible in the air before they're visible in a log. In this lab you will:
 
-1. Dissect the **WPA2 4-way handshake** in a provided capture and explain what each message proves.
+1. Dissect the **WPA2 4-way handshake** in a sample capture and explain what each message proves.
 2. Evaluate cipher suites across a capture and a live scan (WPA2/WPA3, CCMP/GCMP, PMF).
 3. Perform a **defensive** rogue-AP / misconfiguration audit using your WLAN scanner and beacon data.
 4. Explain how an attacker abuses these primitives and which controls stop them.
 
-**Instructor-provided capture files** are in `Lab3/captures/` (also linked in Canvas), including a capture that contains a full 4-way EAPOL handshake. If files are missing, use the 802.11 WPA sample captures at https://wiki.wireshark.org/SampleCaptures and note which files you used.
+**Capture files:** Use the 802.11 WPA sample captures at https://wiki.wireshark.org/SampleCaptures — pick a capture that contains a full 4-way EAPOL handshake and note which files you used.
 
-> **CRITICAL ETHICS NOTE:** This lab is **analysis-only**. You will inspect provided captures and your own scanner output. Do NOT run deauthentication, handshake-capture, or cracking tools (aircrack-ng, hcxdumptool, hashcat against real captures, etc.) against any live network — including your own for this lab. The point is to recognize the *evidence* of these attacks, not to perform them. Violations fall under the syllabus Wireless Lab Ethics policy and academic integrity rules.
+> **CRITICAL ETHICS NOTE:** This lab is **analysis-only**. You will inspect sample captures and your own scanner output. Do NOT run deauthentication, handshake-capture, or cracking tools (aircrack-ng, hcxdumptool, hashcat against real captures, etc.) against any live network — including your own for this lab. The point is to recognize the *evidence* of these attacks, not to perform them. Violations fall under the syllabus Wireless Lab Ethics policy and academic integrity rules.
 
 ---
 
@@ -36,7 +36,7 @@ Wireless security failures are usually visible in the air before they're visible
 
 ## Part 1 — The 4-Way Handshake, Dissected (20 pts)
 
-Open the provided WPA handshake capture in Wireshark.
+Open a sample WPA handshake capture from https://wiki.wireshark.org/SampleCaptures in Wireshark.
 
 Useful filters:
 
@@ -82,7 +82,7 @@ Using your WLAN scanner (and `netsh wlan show interfaces` / `netsh wlan show net
 
 Attackers impersonate legitimate BSSIDs. Defenders catch them through inconsistency. In `Lab3/rogue-analysis.md`:
 
-1. Using your scanner data and/or the provided beacon capture, explain **three concrete indicators** you would use to detect a rogue AP impersonating a corporate SSID:
+1. Using your scanner data and/or a sample beacon capture, explain **three concrete indicators** you would use to detect a rogue AP impersonating a corporate SSID:
    - Examples: BSSID OUI mismatch, channel inconsistency, missing expected RSN/PMF capabilities in beacons, unexpected signal strength, duplicate SSID with different security settings.
 2. Pick **one** network from your own scan and show how you would fingerprint its *legitimate* beacon (BSSID, channel, capabilities) so a rogue twin could be flagged later.
 3. Describe how a **deauthentication attack** would appear in a capture or scanner — what frame subtype, what symptom would a client experience, and what mitigation exists (PMF/802.11w).

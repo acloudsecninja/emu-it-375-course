@@ -47,12 +47,12 @@ You will build **one** capstone GitHub repository — `it375-final-<your-usernam
 
 - Individual work only. AI-generated work is **prohibited** per syllabus.
 - Everything lives in a single public GitHub repo: `it375-final-<your-username>`.
-- Analysis uses provided captures or your own network only (syllabus Wireless Lab Ethics).
+- Analysis uses Wireshark sample captures or your own network only (syllabus Wireless Lab Ethics).
 - Final submission = **Repo URL + `.wmv` walkthrough + single-slide summary PDF** to Canvas by the due date.
 
 > **CRITICAL SECURITY WARNING:** The final repository will be **public**. Never commit personal information, passwords, real credentials, or precise identifying details of your home network. Mask BSSIDs/SSIDs where appropriate. This is a professional portfolio piece — do not compromise it by leaking sensitive information.
 
-**Git Operations:** You may use either GitHub Desktop (preferred) or command line. See [Git Workflow Guide](../git-workflow-guide.md).
+**Git Operations:** Use GitHub Desktop for all git operations — no command line required. See [Git Workflow Guide](../git-workflow-guide.md).
 
 **Repository Setup:** Create a public repo `it375-final-<your-username>`; enable **Dependabot alerts**, **Dependency graph**, and **Secret scanning + push protection** under *Settings → Code security and analysis*.
 
@@ -161,7 +161,7 @@ Reference: Syllabus (200-pt Wireless Design / Open-Source Project) · Weeks 7–
 
 Move your semester-long project into `final/section7/opensource-project/`:
 
-- A working subproject demonstrating at least **one** open-source wireless-adjacent tool you integrated or evaluated — e.g., Kismet (detection), Wireshark dissector workflow, hcxtools on *provided/own* captures, Wazuh wireless-log rules, an open-source WLAN planner/heatmap tool, or a Packet Tracer/ZTP-style automation script.
+- A working subproject demonstrating at least **one** open-source wireless-adjacent tool you integrated or evaluated — e.g., Kismet (detection), Wireshark dissector workflow, hcxtools on *sample/own* captures, Wazuh wireless-log rules, an open-source WLAN planner/heatmap tool, or a Packet Tracer/ZTP-style automation script.
 - `README.md`: what the tool is, why you chose it, how to run it, how it plugs into the Harbor deployment.
 - Evidence it runs — logs / screenshots / video segment.
 - `integration-challenges.md` — what broke, what you fixed.
@@ -237,4 +237,4 @@ Grading is done against the pushed contents of your repo at the Canvas due-date 
 
 ---
 
-> **Reminder:** All work must be your own. AI-generated work is prohibited per syllabus. Analysis of provided captures or your own network only.
+> **Reminder:** All work must be your own. AI-generated work is prohibited per syllabus. Analysis of sample captures or your own network only.
